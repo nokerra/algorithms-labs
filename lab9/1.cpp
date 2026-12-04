@@ -1,6 +1,7 @@
 #include <iostream>
 #include <queue>
 #include <vector>
+
 using namespace std;
 
 struct Node {
@@ -117,14 +118,14 @@ public:
 	void printPath(int key) {
 		vector<int> path;
 		if (findPath(root, key, path)) {
-			cout << "Ïóòü îò êîðíÿ äî óçëà " << key << ": ";
+			cout << "ÃÃ³Ã²Ã¼ Ã®Ã² ÃªÃ®Ã°Ã­Ã¿ Ã¤Ã® Ã³Ã§Ã«Ã  " << key << ": ";
 			for (int i = 0; i < (int)path.size(); i++) {
 				cout << path[i] << " ";
 			}
 			cout << endl;
 		}
 		else {
-			cout << "Óçåë " << key << " íå íàéäåí" << endl;
+			cout << "Ã“Ã§Ã¥Ã« " << key << " Ã­Ã¥ Ã­Ã Ã©Ã¤Ã¥Ã­" << endl;
 		}
 	}
 };
@@ -220,6 +221,14 @@ private:
 		prev = node;
 		checkSwap(node->right);
 	}
+	
+	int height(Node* node) {
+	    if (node == nullptr) return 0;
+	    int l = height(node->left);
+	    int r = height(node->right);
+	    return 1 + (l > r ? l : r);
+	}
+
 	void destroy(Node* node) {
 		if (node == nullptr) {
 			return;
@@ -263,12 +272,29 @@ public:
 			int temp = first->data;
 			first->data = second->data;
 			second->data = temp;
-			cout << "Äåðåâî âîññòàíîâëåíî: ïåðåñòàâëåíû óçëû " << first->data << " è " << second->data << endl;
+			cout << "Ã„Ã¥Ã°Ã¥Ã¢Ã® Ã¢Ã®Ã±Ã±Ã²Ã Ã­Ã®Ã¢Ã«Ã¥Ã­Ã®: Ã¯Ã¥Ã°Ã¥Ã±Ã²Ã Ã¢Ã«Ã¥Ã­Ã» Ã³Ã§Ã«Ã» " << first->data << " Ã¨ " << second->data << endl;
 		}
 		else {
-			cout << "Ïåðåñòàíîâêà íå îáíàðóæåíà" << endl;
+			cout << "ÃÃ¥Ã°Ã¥Ã±Ã²Ã Ã­Ã®Ã¢ÃªÃ  Ã­Ã¥ Ã®Ã¡Ã­Ã Ã°Ã³Ã¦Ã¥Ã­Ã " << endl;
 		}
 	}
+
+	int getMin() {
+	    if (root == nullptr) return -1;
+	    return findMin(root)->data;
+	}
+	
+	int getMax() {
+	    if (root == nullptr) return -1;
+	    Node* node = root;
+	    while (node->right != nullptr) node = node->right;
+	    return node->data;
+	}
+	
+	int height() {
+	    return height(root);
+	}
+
 	void remove(int key) {
 		root = remove(root, key);
 	}
@@ -282,16 +308,16 @@ int main() {
 	BinaryTree tree;
 	tree.test();
 	int key;
-	cout << "×àñòü 1" << endl;
-	cout << "Ïðÿìîé îáõîä (pre-order): ";
+	cout << "Ã—Ã Ã±Ã²Ã¼ 1" << endl;
+	cout << "ÃÃ°Ã¿Ã¬Ã®Ã© Ã®Ã¡ÃµÃ®Ã¤ (pre-order): ";
 	tree.printPreOrder();
-	cout << "Ñèììåòðè÷íûé îáõîä (in-order): ";
+	cout << "Ã‘Ã¨Ã¬Ã¬Ã¥Ã²Ã°Ã¨Ã·Ã­Ã»Ã© Ã®Ã¡ÃµÃ®Ã¤ (in-order): ";
 	tree.printInOrder();
-	cout << "Îáðàòíûé îáõîä (post-order): ";
+	cout << "ÃŽÃ¡Ã°Ã Ã²Ã­Ã»Ã© Ã®Ã¡ÃµÃ®Ã¤ (post-order): ";
 	tree.printPostOrder();
-	cout << "Óðîâíåâûé îáõîä (level-order): ";
+	cout << "Ã“Ã°Ã®Ã¢Ã­Ã¥Ã¢Ã»Ã© Ã®Ã¡ÃµÃ®Ã¤ (level-order): ";
 	tree.levelOrder();
-	cout << "Ââåäèòå çíà÷åíèå óçëà: ";
+	cout << "Ã‚Ã¢Ã¥Ã¤Ã¨Ã²Ã¥ Ã§Ã­Ã Ã·Ã¥Ã­Ã¨Ã¥ Ã³Ã§Ã«Ã : ";
 	cin >> key;
 	tree.printPath(key);
 
@@ -304,19 +330,41 @@ int main() {
 	bst.insert(60);
 	bst.insert(80);
 	cout << endl;
-	cout << "×àñòü 2" << endl;
-	cout << "Ñèììåòðè÷íûé îáõîä BST: ";
+	cout << "Ã—Ã Ã±Ã²Ã¼ 2" << endl;
+	cout << "Ã‘Ã¨Ã¬Ã¬Ã¥Ã²Ã°Ã¨Ã·Ã­Ã»Ã© Ã®Ã¡ÃµÃ®Ã¤ BST: ";
 	bst.print();
-	cout << "Ïîèñê 40: " << (bst.search(40) ? "íàéäåí" : "íå íàéäåí") << endl;
-	cout << "Ïîèñê 100: " << (bst.search(100) ? "íàéäåí" : "íå íàéäåí") << endl;
+	cout << "ÃÃ®Ã¨Ã±Ãª 40: " << (bst.search(40) ? "Ã­Ã Ã©Ã¤Ã¥Ã­" : "Ã­Ã¥ Ã­Ã Ã©Ã¤Ã¥Ã­") << endl;
+	cout << "ÃÃ®Ã¨Ã±Ãª 100: " << (bst.search(100) ? "Ã­Ã Ã©Ã¤Ã¥Ã­" : "Ã­Ã¥ Ã­Ã Ã©Ã¤Ã¥Ã­") << endl;
 	bst.swapValues(20, 80);
-	cout << "Ïîñëå ïåðåñòàíîâêè 20 è 80: ";
+	cout << "ÃÃ®Ã±Ã«Ã¥ Ã¯Ã¥Ã°Ã¥Ã±Ã²Ã Ã­Ã®Ã¢ÃªÃ¨ 20 Ã¨ 80: ";
 	bst.print();
 	bst.recover();
-	cout << "Ïîñëå âîññòàíîâëåíèÿ: ";
+	cout << "ÃÃ®Ã±Ã«Ã¥ Ã¢Ã®Ã±Ã±Ã²Ã Ã­Ã®Ã¢Ã«Ã¥Ã­Ã¨Ã¿: ";
 	bst.print();
 	bst.remove(30);
-	cout << "Ïîñëå óäàëåíèÿ 30: ";
+	cout << "ÃÃ®Ã±Ã«Ã¥ Ã³Ã¤Ã Ã«Ã¥Ã­Ã¨Ã¿ 30: ";
 	bst.print();
+
+	cout << endl << "Ð§Ð°ÑÑ‚ÑŒ 3" << endl;
+	BST bst3;
+	srand(time(0));
+	cout << "Ð¡Ð»ÑƒÑ‡Ð°Ð¹Ð½Ñ‹Ðµ Ñ‡Ð¸ÑÐ»Ð°: ";
+	for (int i = 0; i < 20; i++) {
+	    int val = rand() % 100;
+	    cout << val << " ";
+	    bst3.insert(val);
+	}
+	cout << endl;
+	cout << "Ð¡Ð¸Ð¼Ð¼ÐµÑ‚Ñ€Ð¸Ñ‡Ð½Ñ‹Ð¹ Ð¾Ð±Ñ…Ð¾Ð´: ";
+	bst3.print();
+	cout << "ÐœÐ¸Ð½Ð¸Ð¼Ð°Ð»ÑŒÐ½Ñ‹Ð¹ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚: " << bst3.getMin() << endl;
+	cout << "ÐœÐ°ÐºÑÐ¸Ð¼Ð°Ð»ÑŒÐ½Ñ‹Ð¹ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚: " << bst3.getMax() << endl;
+	cout << "Ð’Ñ‹ÑÐ¾Ñ‚Ð° Ð´ÐµÑ€ÐµÐ²Ð°: " << bst3.height() << endl;
+	int delKey;
+	cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚ Ð´Ð»Ñ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ñ: ";
+	cin >> delKey;
+	bst3.remove(delKey);
+	cout << "ÐŸÐ¾ÑÐ»Ðµ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ñ: ";
+	bst3.print();
 	return 0;
 }
