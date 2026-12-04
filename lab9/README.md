@@ -341,11 +341,11 @@ int main() {
 	return 0;
 }
 ```
-![]("./output1.png")
+![](./output1.png)
 
 Вывод часть 1
 
-![]("./output2.png")
+![](./output2.png)
 
 Вывод часть 2
 
