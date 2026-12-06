@@ -1,6 +1,7 @@
 #include <iostream>
 #include <queue>
 #include <vector>
+#include <ctime>
 
 using namespace std;
 
@@ -308,16 +309,16 @@ int main() {
 	BinaryTree tree;
 	tree.test();
 	int key;
-	cout << "×àñòü 1" << endl;
-	cout << "Ïðÿìîé îáõîä (pre-order): ";
+	cout << "Часть 1" << endl;
+	cout << "Прямой обход (pre-order): ";
 	tree.printPreOrder();
-	cout << "Ñèììåòðè÷íûé îáõîä (in-order): ";
+	cout << "Симметричный обход (in-order): ";
 	tree.printInOrder();
-	cout << "Îáðàòíûé îáõîä (post-order): ";
+	cout << "Обратный обход (post-order): ";
 	tree.printPostOrder();
-	cout << "Óðîâíåâûé îáõîä (level-order): ";
+	cout << "Уровневый обход (level-order): ";
 	tree.levelOrder();
-	cout << "Ââåäèòå çíà÷åíèå óçëà: ";
+	cout << "Введите значение узла: ";
 	cin >> key;
 	tree.printPath(key);
 
@@ -330,19 +331,19 @@ int main() {
 	bst.insert(60);
 	bst.insert(80);
 	cout << endl;
-	cout << "×àñòü 2" << endl;
-	cout << "Ñèììåòðè÷íûé îáõîä BST: ";
+	cout << "Часть 2" << endl;
+	cout << "Симметричный обход BST: ";
 	bst.print();
-	cout << "Ïîèñê 40: " << (bst.search(40) ? "íàéäåí" : "íå íàéäåí") << endl;
-	cout << "Ïîèñê 100: " << (bst.search(100) ? "íàéäåí" : "íå íàéäåí") << endl;
+	cout << "Поиск 40: " << (bst.search(40) ? "найден" : "не найден") << endl;
+	cout << "Поиск 100: " << (bst.search(100) ? "найден" : "не найден") << endl;
 	bst.swapValues(20, 80);
-	cout << "Ïîñëå ïåðåñòàíîâêè 20 è 80: ";
+	cout << "После перестановки 20 и 80: ";
 	bst.print();
 	bst.recover();
-	cout << "Ïîñëå âîññòàíîâëåíèÿ: ";
+	cout << "После восстановления: ";
 	bst.print();
 	bst.remove(30);
-	cout << "Ïîñëå óäàëåíèÿ 30: ";
+	cout << "После удаления 30: ";
 	bst.print();
 
 	cout << endl << "Часть 3" << endl;
@@ -366,5 +367,4 @@ int main() {
 	bst3.remove(delKey);
 	cout << "После удаления: ";
 	bst3.print();
-	return 0;
 }
