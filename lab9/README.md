@@ -21,6 +21,8 @@
 #include <iostream>
 #include <queue>
 #include <vector>
+#include <ctime>
+
 using namespace std;
 
 struct Node {
@@ -137,14 +139,14 @@ public:
 	void printPath(int key) {
 		vector<int> path;
 		if (findPath(root, key, path)) {
-			cout << "Путь от корня до узла " << key << ": ";
+			cout << "Ïóòü îò êîðíÿ äî óçëà " << key << ": ";
 			for (int i = 0; i < (int)path.size(); i++) {
 				cout << path[i] << " ";
 			}
 			cout << endl;
 		}
 		else {
-			cout << "Узел " << key << " не найден" << endl;
+			cout << "Óçåë " << key << " íå íàéäåí" << endl;
 		}
 	}
 };
@@ -240,6 +242,14 @@ private:
 		prev = node;
 		checkSwap(node->right);
 	}
+	
+	int height(Node* node) {
+	    if (node == nullptr) return 0;
+	    int l = height(node->left);
+	    int r = height(node->right);
+	    return 1 + (l > r ? l : r);
+	}
+
 	void destroy(Node* node) {
 		if (node == nullptr) {
 			return;
@@ -283,12 +293,29 @@ public:
 			int temp = first->data;
 			first->data = second->data;
 			second->data = temp;
-			cout << "Дерево восстановлено: переставлены узлы " << first->data << " и " << second->data << endl;
+			cout << "Äåðåâî âîññòàíîâëåíî: ïåðåñòàâëåíû óçëû " << first->data << " è " << second->data << endl;
 		}
 		else {
-			cout << "Перестановка не обнаружена" << endl;
+			cout << "Ïåðåñòàíîâêà íå îáíàðóæåíà" << endl;
 		}
 	}
+
+	int getMin() {
+	    if (root == nullptr) return -1;
+	    return findMin(root)->data;
+	}
+	
+	int getMax() {
+	    if (root == nullptr) return -1;
+	    Node* node = root;
+	    while (node->right != nullptr) node = node->right;
+	    return node->data;
+	}
+	
+	int height() {
+	    return height(root);
+	}
+
 	void remove(int key) {
 		root = remove(root, key);
 	}
@@ -338,7 +365,28 @@ int main() {
 	bst.remove(30);
 	cout << "После удаления 30: ";
 	bst.print();
-	return 0;
+
+	cout << endl << "Часть 3" << endl;
+	BST bst3;
+	srand(time(0));
+	cout << "Случайные числа: ";
+	for (int i = 0; i < 20; i++) {
+	    int val = rand() % 100;
+	    cout << val << " ";
+	    bst3.insert(val);
+	}
+	cout << endl;
+	cout << "Симметричный обход: ";
+	bst3.print();
+	cout << "Минимальный элемент: " << bst3.getMin() << endl;
+	cout << "Максимальный элемент: " << bst3.getMax() << endl;
+	cout << "Высота дерева: " << bst3.height() << endl;
+	int delKey;
+	cout << "Введите элемент для удаления: ";
+	cin >> delKey;
+	bst3.remove(delKey);
+	cout << "После удаления: ";
+	bst3.print();
 }
 ```
 ![](./output1.png)
@@ -348,6 +396,10 @@ int main() {
 ![](./output2.png)
 
 Вывод часть 2
+
+![](./output3.png)
+
+Вывод часть 3
 
 ## Контрольные вопросы
 1. Что такое бинарное дерево? Из каких элементов оно состоит?
