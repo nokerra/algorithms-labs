@@ -1,0 +1,139 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+#include <algorithm>
+using namespace std;
+
+const int INF = INT_MAX;
+
+void dijkstra(int V, const vector<vector<pair<int, int>>>& adj, int start, vector<int>& dist, vector<int>& prev) {
+    dist.assign(V, INF);
+    prev.assign(V, -1);
+    dist[start] = 0;
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+    pq.push({0, start});
+    while (!pq.empty()) {
+        int d = pq.top().first;
+        int u = pq.top().second;
+        pq.pop();
+        if (d > dist[u]) continue;
+        for (auto edge : adj[u]) {
+            int v = edge.first;
+            int weight = edge.second;
+            if (dist[u] + weight < dist[v]) {
+                dist[v] = dist[u] + weight;
+                prev[v] = u;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+}
+
+vector<int> getDijkstraPath(int end, const vector<int>& prev) {
+    vector<int> path;
+    for (int at = end; at != -1; at = prev[at]) path.push_back(at);
+    reverse(path.begin(), path.end());
+    return path;
+}
+
+void floydWarshall(int V, const vector<vector<int>>& matrix, vector<vector<int>>& dist, vector<vector<int>>& next) {
+    dist.assign(V, vector<int>(V, INF));
+    next.assign(V, vector<int>(V, -1));
+    for (int i = 0; i < V; i++) {
+        dist[i][i] = 0;
+        for (int j = 0; j < V; j++) {
+            if (matrix[i][j] != 0) {
+                dist[i][j] = matrix[i][j];
+                next[i][j] = j;
+            }
+        }
+    }
+    for (int k = 0; k < V; k++) {
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                if (dist[i][k] != INF && dist[k][j] != INF && dist[i][k] + dist[k][j] < dist[i][j]) {
+                    dist[i][j] = dist[i][k] + dist[k][j];
+                    next[i][j] = next[i][k];
+                }
+            }
+        }
+    }
+}
+
+vector<int> getFloydPath(int u, int v, const vector<vector<int>>& next) {
+    if (next[u][v] == -1) return {};
+    vector<int> path = {u};
+    while (u != v) {
+        u = next[u][v];
+        path.push_back(u);
+    }
+    return path;
+}
+
+int secondShortestPath(int V, const vector<vector<pair<int, int>>>& adj, int start, int end) {
+    vector<int> dist1(V, INF), dist2(V, INF);
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+    dist1[start] = 0;
+    pq.push({0, start});
+    while (!pq.empty()) {
+        int d = pq.top().first;
+        int u = pq.top().second;
+        pq.pop();
+        if (dist2[u] < d) continue;
+        for (auto edge : adj[u]) {
+            int v = edge.first;
+            int weight = edge.second;
+            int newDist = d + weight;
+            if (dist1[v] > newDist) {
+                dist2[v] = dist1[v];
+                dist1[v] = newDist;
+                pq.push({dist1[v], v});
+            } else if (dist2[v] > newDist && dist1[v] < newDist) {
+                dist2[v] = newDist;
+                pq.push({dist2[v], v});
+            }
+        }
+    }
+    return dist2[end];
+}
+
+int main() {
+    int V = 5;
+    vector<vector<pair<int, int>>> adj(V);
+    adj[0].push_back({1, 2}); adj[0].push_back({2, 5});
+    adj[1].push_back({2, 1}); adj[1].push_back({3, 6});
+    adj[2].push_back({3, 2}); adj[2].push_back({4, 3});
+    adj[3].push_back({4, 1});
+
+    vector<int> dist, prev;
+    dijkstra(V, adj, 0, dist, prev);
+    for (int i = 0; i < V; i++) {
+        cout << "До " << i << ": " << dist[i] << " (путь: ";
+        vector<int> path = getDijkstraPath(i, prev);
+        for (int v : path) cout << v << " ";
+        cout << ")" << endl;
+    }
+
+    vector<vector<int>> matrix(V, vector<int>(V, 0));
+    for (int i = 0; i < V; i++) {
+        for (auto edge : adj[i]) matrix[i][edge.first] = edge.second;
+    }
+    vector<vector<int>> fwDist, next;
+    floydWarshall(V, matrix, fwDist, next);
+    for (int i = 0; i < V; i++) {
+        for (int j = 0; j < V; j++) {
+            if (i != j && fwDist[i][j] != INF) {
+                cout << i << " -> " << j << ": " << fwDist[i][j] << " (путь: ";
+                vector<int> path = getFloydPath(i, j, next);
+                for (int v : path) cout << v << " ";
+                cout << ")" << endl;
+            }
+        }
+    }
+
+    int start = 0, end = 4;
+    cout << "Второй путь от " << start << " до " << end << ": " << secondShortestPath(V, adj, start, end) << endl;
+
+    return 0;
+}
